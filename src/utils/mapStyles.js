@@ -9,12 +9,14 @@ export const defaultStyle = {
   landscape: '#f5f5f5',
   road: '#ffffff',
   poi: '#e6e6e6',
+  transit: '#e6e6e6',
+  administrative: '#e6e6e6',
   text: '#000000',
   labelsEnabled: true,
 };
 
 export const generateMapStyle = (styleConfig) => {
-  const { water, landscape, road, poi, text, labelsEnabled } = styleConfig;
+  const { water, landscape, road, poi, transit, administrative, text, labelsEnabled } = styleConfig;
 
   const styles = [
     {
@@ -38,6 +40,16 @@ export const generateMapStyle = (styleConfig) => {
       stylers: [{ color: poi }],
     },
     {
+      featureType: 'transit',
+      elementType: 'geometry',
+      stylers: [{ color: transit }],
+    },
+    {
+      featureType: 'administrative',
+      elementType: 'geometry',
+      stylers: [{ color: administrative }],
+    },
+    {
       elementType: 'labels.text.fill',
       stylers: [{ color: text }],
     },
@@ -59,15 +71,17 @@ export const generateMapStyle = (styleConfig) => {
 
 export const generateTheme = (seedColor) => {
   const base = colord(seedColor);
-  
+
   // Generate a monochromatic or analogous theme
   const isDark = base.isDark();
-  
+
   return {
     water: base.alpha(0.8).toHex(),
     landscape: isDark ? base.darken(0.1).toHex() : base.lighten(0.1).toHex(),
     road: isDark ? base.lighten(0.1).toHex() : base.lighten(0.2).toHex(),
     poi: isDark ? base.darken(0.05).toHex() : base.lighten(0.05).toHex(),
+    transit: isDark ? base.darken(0.05).toHex() : base.lighten(0.05).toHex(),
+    administrative: isDark ? base.darken(0.05).toHex() : base.lighten(0.05).toHex(),
     text: isDark ? '#ffffff' : '#000000',
     labelsEnabled: true,
   };

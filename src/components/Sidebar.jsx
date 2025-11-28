@@ -86,6 +86,8 @@ const Sidebar = ({ styleConfig, setStyleConfig, setMapCenter }) => {
                         { label: 'Landscape', key: 'landscape' },
                         { label: 'Roads', key: 'road' },
                         { label: 'Points of Interest', key: 'poi' },
+                        { label: 'Transit', key: 'transit' },
+                        { label: 'Administrative', key: 'administrative' },
                         { label: 'Text', key: 'text' },
                     ].map((item) => (
                         <div key={item.key} className="flex items-center justify-between p-2 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
